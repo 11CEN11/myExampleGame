@@ -80,7 +80,7 @@ public class runExampleGame {
 	
 	    print("> " + command);
 	
-	    String[] parts = command.split("\\s+", 2);
+	    String[] parts = command.split("\\s+", 3);
 	
 	    switch (parts[0]) {
 	        case "go":
@@ -130,7 +130,8 @@ public class runExampleGame {
 	        		print("Use what?");
 	        		break;
 	        	}
-	        	for (Item i : pInventory) {
+	        	for (Item i : pInventory
+	        			) {
 	        		if (i.getName().equals(parts[1])) {
 	        			i.use();
 	        			break;
@@ -165,6 +166,26 @@ public class runExampleGame {
 	        	else {
 	        		if (getCurrentRoom().getNPCs().containsKey(parts[1])) {
 	        			getCurrentRoom().getRoomNPC(parts[1]).talk();
+	        		}
+	        		break;
+	        	}
+	        case "give":
+	        	if(parts.length<2) {
+	        		print("Give to who and what?");
+	        		break;
+	        	}
+	        	else if (parts.length<2) {
+	        		print("Give "+parts[1]+" what?");
+	        		break;
+	        	}
+	        	else {
+	        		if (getCurrentRoom().getNPCs().containsKey(parts[1])) {
+	        			NPC person = getCurrentRoom().getNPCs().get(parts[1]);
+	        			for (Item i : pInventory) {
+	        				if (i.getName().equals(parts[2])) {
+	        					person.give(i);
+	        				}
+	        			}
 	        		}
 	        		break;
 	        	}

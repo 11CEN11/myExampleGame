@@ -11,16 +11,18 @@ public class World {
 		Room garage = new Room("Garage", true);
 		Item officekey = new OfficeKey();
 		Item tool = new Tool();
-		Item musicbox = new Item("musicBox", false);
-		Item flashlight = new Item("flashlight", true);
-		Item knife = new Item("knife", true);
+		Item musicbox = new Item("musicBox", true);
+		Item flashlight = new Item("flashlight", false);
+		Item knife = new Item("knife", false);
 		Item mysteriousorb = new Item("mysteriousOrb", true);
 		Item safe = new Safe();
+		Item dollar = new Item("dollar", false);
 		NPC jotaro = new Jotaro();
 		
 		bedroom.addExit(attic, 4); //4 = up
 		bedroom.addExit(livingRoom, 3); //3 = south
 		bedroom.setRoomItem("office key", officekey);
+		bedroom.setRoomItem("dollar", dollar);
 
 		livingRoom.addExit(bedroom, 2); //2 = north
 		livingRoom.addExit(office, 1); //1 = west
@@ -28,6 +30,7 @@ public class World {
 		livingRoom.setRoomItem("tool", tool);
 		livingRoom.setRoomItem("musicbox", musicbox);
 		livingRoom.setRoomNPC("jotaro", jotaro);
+		livingRoom.setRoomItem("dollar", dollar);
 		
 		attic.addExit(bedroom, 5); //5 = down
 		

@@ -12,6 +12,10 @@ public class NPC {
 		name = n;
 	}
 	
+	public void give(Item i) {
+		runExampleGame.print(name + " doesn't want that");
+	}
+	
 	public String getNPCName() {
 		return name;
 	}
@@ -34,7 +38,6 @@ public class NPC {
 			int m = i+1;
 			runExampleGame.print(m+") "+responses[i]);
 		}
-
 		String input = JOptionPane.showInputDialog(null, "Choose an option:");
 		int option = Integer.parseInt(input);
 		return option;
